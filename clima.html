@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima - AgroCosta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #FF9800;
+            --accent: #8BC34A;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --gray: #757575;
+            --white: #FFFFFF;
+            --warning: #F44336;
+            --caution: #FFC107;
+            --info: #2196F3;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Weather Specific Styles */
+        .weather-alert {
+            background-color: #ffebee;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .weather-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+        .weather-icon.large {
+            font-size: 3rem;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .forecast-day {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .forecast-day:last-child {
+            border-bottom: none;
+        }
+
+        .current-weather {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .temperature {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .detail-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .region-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .region-btn {
+            padding: 10px 20px;
+            background-color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .region-btn.active, .region-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .recommendation-card {
+            background-color: #e8f5e9;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .recommendation-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bdbdbd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .region-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .region-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <span class="logo-icon">🌱</span>
+                    <h1>AgroCosta</h1>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="#" class="active">Clima</a></li>
+                        <li><a href="precios.html">Precios</a></li>
+                        <li><a href="asistencia.html">Asistencia</a></li>
+                        <li><a href="asociaciones.html">Asociaciones</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Información Climática</h2>
+            <p>Alertas meteorológicas y pronósticos para planificar tus actividades agrícolas</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Weather Alert -->
+        <div class="weather-alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Alerta Climática:</strong> Se pronostican lluvias intensas para los próximos 3 días en la región norte del departamento. Se recomienda posponer actividades de siembra y aplicación de fertilizantes.
+            </div>
+        </div>
+
+        <!-- Region Selector -->
+        <div class="region-selector">
+            <button class="region-btn active" data-region="sincelejo">Sincelejo</button>
+            <button class="region-btn" data-region="monteria">Montería</button>
+            <button class="region-btn" data-region="cartagena">Cartagena</button>
+            <button class="region-btn" data-region="santamarta">Santa Marta</button>
+            <button class="region-btn" data-region="barranquilla">Barranquilla</button>
+        </div>
+
+        <!-- Current Weather -->
+        <div class="current-weather">
+            <h2>Clima Actual en <span id="current-region">Sincelejo</span></h2>
+            <div class="weather-icon large">
+                <i class="fas fa-cloud-sun-rain"></i>
+            </div>
+            <div class="temperature">28°C</div>
+            <p>Parcialmente nublado con lluvias dispersas</p>
+            
+            <div class="weather-details">
+                <div class="detail-item">
+                    <div>Humedad</div>
+                    <div class="detail-value">78%</div>
+                </div>
+                <div class="detail-item">
+                    <div>Viento</div>
+                    <div class="detail-value">15 km/h</div>
+                </div>
+                <div class="detail-item">
+                    <div>Precipitación</div>
+                    <div class="detail-value">60%</div>
+                </div>
+                <div class="detail-item">
+                    <div>Presión</div>
+                    <div class="detail-value">1012 hPa</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Pronóstico Extendido</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cloud-sun-rain weather-icon"></i>
+                    Hoy
+                </div>
+                <div class="card-body">
+                    <p><strong>Temperatura:</strong> 28°C - 34°C</p>
+                    <p><strong>Humedad:</strong> 75%</p>
+                    <p><strong>Precipitación:</strong> 60%</p>
+                    <p><strong>Viento:</strong> 15 km/h</p>
+                    <p><strong>Condición:</strong> Lluvias dispersas</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cloud-rain weather-icon"></i>
+                    Mañana
+                </div>
+                <div class="card-body">
+                    <p><strong>Temperatura:</strong> 27°C - 33°C</p>
+                    <p><strong>Humedad:</strong> 80%</p>
+                    <p><strong>Precipitación:</strong> 80%</p>
+                    <p><strong>Viento:</strong> 20 km/h</p>
+                    <p><strong>Condición:</strong> Lluvias intensas</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cloud-showers-heavy weather-icon"></i>
+                    Próximos 5 días
+                </div>
+                <div class="card-body">
+                    <div class="forecast-day">
+                        <span>Miércoles</span>
+                        <span>Lluvia intensa</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span>Jueves</span>
+                        <span>Lluvia moderada</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span>Viernes</span>
+                        <span>Lluvia dispersa</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span>Sábado</span>
+                        <span>Parcialmente nublado</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span>Domingo</span>
+                        <span>Mayormente soleado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Recomendaciones para Agricultores</h2>
+        
+        <div class="recommendation-card">
+            <h3><i class="fas fa-seedling"></i> Para Cultivos de Maíz</h3>
+            <ul>
+                <li>Posponer la aplicación de fertilizantes hasta que pasen las lluvias intensas</li>
+                <li>Verificar sistemas de drenaje para evitar encharcamientos</li>
+                <li>Recolectar mazorcas maduras para evitar pérdidas</li>
+            </ul>
+        </div>
+
+        <div class="recommendation-card">
+            <h3><i class="fas fa-carrot"></i> Para Cultivos de Yuca</h3>
+            <ul>
+                <li>Evitar cosechar durante días de lluvia intensa</li>
+                <li>Asegurar buena ventilación en almacenamiento postcosecha</li>
+                <li>Monitorear presencia de hongos por exceso de humedad</li>
+            </ul>
+        </div>
+
+        <div class="recommendation-card">
+            <h3><i class="fas fa-apple-alt"></i> Para Cultivos de Plátano</h3>
+            <ul>
+                <li>Recolectar racimos maduros antes de las lluvias intensas</li>
+                <li>Revisar y reforzar soportes de plantas</li>
+                <li>Controlar drenaje en áreas de cultivo</li>
+            </ul>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-tint weather-icon"></i>
+                    Índice de Lluvia
+                </div>
+                <div class="card-body">
+                    <p><strong>Acumulado mensual:</strong> 120 mm</p>
+                    <p><strong>Promedio histórico:</strong> 95 mm</p>
+                    <p><strong>Previsión próxima semana:</strong> 45 mm</p>
+                    <div style="background: #e0e0e0; height: 20px; border-radius: 10px; margin: 10px 0; overflow: hidden;">
+                        <div style="background: #4facfe; width: 75%; height: 100%;"></div>
+                    </div>
+                    <p style="text-align: center; font-size: 0.9rem;">75% por encima del promedio</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-thermometer-half weather-icon"></i>
+                    Temperaturas Extremas
+                </div>
+                <div class="card-body">
+                    <p><strong>Máxima registrada:</strong> 36°C (Ayer)</p>
+                    <p><strong>Mínima registrada:</strong> 24°C (Esta madrugada)</p>
+                    <p><strong>Promedio 30 días:</strong> 29°C</p>
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; color: #ff6b6b;">36°</div>
+                            <div style="font-size: 0.8rem;">Máx</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; color: #4dabf7;">24°</div>
+                            <div style="font-size: 0.8rem;">Mín</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-wind weather-icon"></i>
+                    Condiciones de Viento
+                </div>
+                <div class="card-body">
+                    <p><strong>Velocidad promedio:</strong> 15 km/h</p>
+                    <p><strong>Dirección predominante:</strong> Noreste</p>
+                    <p><strong>Ráfagas máximas:</strong> 25 km/h</p>
+                    <div style="text-align: center; margin: 15px 0;">
+                        <i class="fas fa-arrow-up" style="transform: rotate(45deg); font-size: 2rem; color: #4facfe;"></i>
+                    </div>
+                    <p style="text-align: center;">Viento favorable para polinización</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <span class="contact-icon">📞</span>
+                        <p>Línea de atención: 01-8000-AGRO (2476)</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">🚨</span>
+                        <p>Emergencias climáticas: 123</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">📧</span>
+                        <p>Email: info@agrocosta.gov.co</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="index.html">Inicio</a>
+                    <a href="clima.html">Clima</a>
+                    <a href="precios.html">Precios</a>
+                    <a href="asistencia.html">Asistencia</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <a href="#">Descargas</a>
+                    <a href="#">Videotutoriales</a>
+                    <a href="#">Preguntas Frecuentes</a>
+                    <a href="#">Mapa del Sitio</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>AgroCosta - Gobernación del Departamento del Caribe</p>
+                <p>© 2023 Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Region selector functionality
+        document.querySelectorAll('.region-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.region-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Update current region
+                const regionName = this.getAttribute('data-region');
+                const regionDisplayName = this.textContent;
+                document.getElementById('current-region').textContent = regionDisplayName;
+                
+                // In a real application, here you would fetch weather data for the selected region
+                console.log(`Cargando datos climáticos para: ${regionDisplayName}`);
+            });
+        });
+
+        // Simulate loading weather data
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would be replaced with actual API calls in a real application
+            console.log('Página de clima cargada - Datos simulados para Sincelejo');
+        });
+    </script>
+</body>
+</html>

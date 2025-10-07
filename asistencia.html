@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistencia - AgroCosta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #FF9800;
+            --accent: #8BC34A;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --gray: #757575;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Assistance Specific Styles */
+        .assistance-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .assistance-option:hover {
+            background-color: #f9f9f9;
+        }
+
+        .assistance-option:last-child {
+            border-bottom: none;
+        }
+
+        .assistance-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            width: 60px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .assistance-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .assistance-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* FAQ Styles */
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px;
+            background-color: #f5f5f5;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 15px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Specialist Card */
+        .specialist-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .specialist-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .specialist-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .specialist-info p {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .emergency-banner h3 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Status Indicators */
+        .status-online {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .status-online::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bdbdbd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .assistance-option {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .assistance-icon {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <span class="logo-icon">🌱</span>
+                    <h1>AgroCosta</h1>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="clima.html">Clima</a></li>
+                        <li><a href="precios.html">Precios</a></li>
+                        <li><a href="#" class="active">Asistencia</a></li>
+                        <li><a href="asociaciones.html">Asociaciones</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Asistencia Técnica</h2>
+            <p>Recibe apoyo especializado para mejorar la productividad de tus cultivos</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Emergency Banner -->
+        <div class="emergency-banner">
+            <h3><i class="fas fa-exclamation-triangle"></i> Asistencia de Emergencia 24/7</h3>
+            <p>Para emergencias agrícolas relacionadas con plagas, enfermedades o desastres naturales</p>
+            <p style="margin-top: 10px; font-size: 1.3rem; font-weight: bold;">
+                <i class="fas fa-phone"></i> Línea directa: 01-8000-AGRO-EMER (2476)
+            </p>
+        </div>
+
+        <h2 class="section-title">Canales de Asistencia Disponibles</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <div class="assistance-option">
+                    <div class="assistance-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="assistance-content">
+                        <h3>Línea Telefónica Directa</h3>
+                        <p>Consulta telefónica con nuestros especialistas agrícolas. Disponible de lunes a viernes de 7:00 AM a 6:00 PM.</p>
+                        <div class="status-online">En línea ahora</div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn">
+                                <i class="fas fa-phone"></i> Llamar al 01-8000-AGRO (2476)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assistance-option">
+                    <div class="assistance-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="assistance-content">
+                        <h3>Chat en Vivo</h3>
+                        <p>Conecta en tiempo real con nuestros técnicos especializados. Resuelve tus dudas al instante.</p>
+                        <div class="status-online">En línea ahora</div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn">
+                                <i class="fas fa-comment-dots"></i> Iniciar Chat
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-clock"></i> Agendar Cita
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assistance-option">
+                    <div class="assistance-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="assistance-content">
+                        <h3>Correo Electrónico</h3>
+                        <p>Envía tu consulta detallada y recibe respuesta en un plazo máximo de 24 horas.</p>
+                        <div style="margin-top: 15px;">
+                            <button class="btn">
+                                <i class="fas fa-paper-plane"></i> Escribir a asistencia@agrocosta.gov.co
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assistance-option">
+                    <div class="assistance-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="assistance-content">
+                        <h3>Visita Técnica Presencial</h3>
+                        <p>Solicita una visita de nuestros técnicos a tu finca para diagnóstico y asesoría personalizada.</p>
+                        <div style="margin-top: 15px;">
+                            <button class="btn">
+                                <i class="fas fa-calendar-check"></i> Solicitar Visita
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-info-circle"></i> Conocer Requisitos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Solicitud de Asistencia Técnica</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <form id="assistance-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nombre completo *</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Ingresa tu nombre completo">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono de contacto *</label>
+                            <input type="tel" id="phone" class="form-control" required placeholder="Ej: 300 123 4567">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="municipio">Municipio *</label>
+                            <select id="municipio" class="form-control" required>
+                                <option value="">Selecciona tu municipio</option>
+                                <option value="sincelejo">Sincelejo</option>
+                                <option value="monteria">Montería</option>
+                                <option value="cartagena">Cartagena</option>
+                                <option value="barranquilla">Barranquilla</option>
+                                <option value="santamarta">Santa Marta</option>
+                                <option value="otro">Otro municipio</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cultivo">Cultivo principal *</label>
+                            <select id="cultivo" class="form-control" required>
+                                <option value="">Selecciona un cultivo</option>
+                                <option value="maiz">Maíz</option>
+                                <option value="yuca">Yuca</option>
+                                <option value="platano">Plátano</option>
+                                <option value="arroz">Arroz</option>
+                                <option value="algodon">Algodón</option>
+                                <option value="mango">Mango</option>
+                                <option value="otro">Otro cultivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo-problema">Tipo de problema o consulta *</label>
+                        <select id="tipo-problema" class="form-control" required>
+                            <option value="">Selecciona el tipo de problema</option>
+                            <option value="plagas">Plagas o enfermedades</option>
+                            <option value="suelo">Problemas de suelo</option>
+                            <option value="riego">Sistema de riego</option>
+                            <option value="fertilizacion">Fertilización</option>
+                            <option value="clima">Afectaciones climáticas</option>
+                            <option value="tecnologia">Tecnología agrícola</option>
+                            <option value="comercializacion">Comercialización</option>
+                            <option value="otro">Otro tipo de consulta</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problema">Describa el problema o consulta en detalle *</label>
+                        <textarea id="problema" class="form-control" required placeholder="Describe detalladamente el problema que estás enfrentando, síntomas observados, tiempo que lleva presentándose, y cualquier información relevante..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fotos">¿Deseas adjuntar fotos? (Opcional)</label>
+                        <input type="file" id="fotos" class="form-control" accept="image/*" multiple>
+                        <small style="color: var(--gray);">Puedes adjuntar hasta 5 fotos que muestren el problema</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">
+                        <i class="fas fa-paper-plane"></i> Enviar Solicitud de Asistencia
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <h2 class="section-title">Nuestros Especialistas</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Ing. Carlos Mendoza</h3>
+                        <p>Especialista en Cultivos de Maíz y Sorgo</p>
+                        <p><strong>Experiencia:</strong> 15 años</p>
+                        <p><strong>Área:</strong> Cereales y Granos</p>
+                        <div style="margin-top: 15px;">
+                            <span class="status-online">Disponible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Ing. María González</h3>
+                        <p>Especialista en Frutales Tropicales</p>
+                        <p><strong>Experiencia:</strong> 12 años</p>
+                        <p><strong>Área:</strong> Frutales y Cítricos</p>
+                        <div style="margin-top: 15px;">
+                            <span class="status-online">Disponible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="specialist-card">
+                    <div class="specialist-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Ing. Javier Rodríguez</h3>
+                        <p>Especialista en Suelos y Fertilización</p>
+                        <p><strong>Experiencia:</strong> 18 años</p>
+                        <p><strong>Área:</strong> Manejo de Suelos</p>
+                        <div style="margin-top: 15px;">
+                            <span style="color: var(--gray);">En visita de campo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Cuál es el tiempo de respuesta para las consultas?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Las consultas por chat y teléfono tienen respuesta inmediata durante horario laboral. Las consultas por correo electrónico tienen un tiempo de respuesta máximo de 24 horas hábiles.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Hay algún costo por la asistencia técnica?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No, todos los servicios de asistencia técnica proporcionados por AgroCosta son completamente gratuitos para los agricultores registrados en la plataforma.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Qué debo preparar para una visita técnica?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Para aprovechar al máximo la visita técnica, recomendamos tener disponible:</p>
+                        <ul style="margin: 10px 0 10px 20px;">
+                            <li>Historial de manejo del cultivo</li>
+                            <li>Muestras de suelo recientes (si las tiene)</li>
+                            <li>Fotos del problema o afectación</li>
+                            <li>Información sobre productos aplicados</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        ¿Puedo solicitar asistencia en lenguas indígenas?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, contamos con especialistas que hablan wayuunaiki y tenemos servicio de interpretación para otras lenguas indígenas de la región Caribe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-download"></i>
+                Recursos de Ayuda
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Guías Técnicas</h4>
+                        <p>Descarga manuales de cultivo</p>
+                        <button class="btn btn-outline">Descargar</button>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h4>Video Tutoriales</h4>
+                        <p>Aprende con material visual</p>
+                        <button class="btn btn-outline">Ver Videos</button>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Calendario Agrícola</h4>
+                        <p>Planifica tus actividades</p>
+                        <button class="btn btn-outline">Consultar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <span class="contact-icon">📞</span>
+                        <p>Línea de atención: 01-8000-AGRO (2476)</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">🚨</span>
+                        <p>Emergencias climáticas: 123</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">📧</span>
+                        <p>Email: info@agrocosta.gov.co</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="index.html">Inicio</a>
+                    <a href="clima.html">Clima</a>
+                    <a href="precios.html">Precios</a>
+                    <a href="asistencia.html">Asistencia</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <a href="#">Descargas</a>
+                    <a href="#">Videotutoriales</a>
+                    <a href="#">Preguntas Frecuentes</a>
+                    <a href="#">Mapa del Sitio</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>AgroCosta - Gobernación del Departamento del Caribe</p>
+                <p>© 2023 Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // Form submission
+        document.getElementById('assistance-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const problemType = document.getElementById('tipo-problema').value;
+            
+            // Show success message
+            alert(`¡Gracias ${name}! Tu solicitud de asistencia para ${problemType} ha sido enviada. Nos contactaremos contigo en un plazo máximo de 24 horas.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Chat simulation
+        document.querySelectorAll('.btn').forEach(button => {
+            if (button.innerHTML.includes('Iniciar Chat')) {
+                button.addEventListener('click', function() {
+                    alert('Conectando con nuestro equipo de especialistas...\n\nEn un momento serás atendido por uno de nuestros técnicos.');
+                });
+            }
+            
+            if (button.innerHTML.includes('Solicitar Visita')) {
+                button.addEventListener('click', function() {
+                    alert('Redirigiendo al formulario de solicitud de visita técnica...\n\nUn coordinador se comunicará contigo para programar la visita.');
+                });
+            }
+        });
+
+        // Simulate loading assistance data
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de asistencia cargada - Servicios disponibles');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precios - AgroCosta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #FF9800;
+            --accent: #8BC34A;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --gray: #757575;
+            --white: #FFFFFF;
+            --warning: #F44336;
+            --success: #4CAF50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Price Specific Styles */
+        .price-change {
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .price-up {
+            background-color: #ffebee;
+            color: var(--warning);
+        }
+
+        .price-down {
+            background-color: #e8f5e9;
+            color: var(--success);
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .price-table th, .price-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .price-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .market-highlight {
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+
+        .product-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .price-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 10px 0;
+        }
+
+        .price-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin: 10px 0;
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bdbdbd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <span class="logo-icon">🌱</span>
+                    <h1>AgroCosta</h1>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Clima</a></li>
+                        <li><a href="#" class="active">Precios</a></li>
+                        <li><a href="#">Asistencia</a></li>
+                        <li><a href="#">Asociaciones</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Precios de Mercado</h2>
+            <p>Información actualizada sobre los precios de productos agrícolas en los mercados locales</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Product Filter -->
+        <div class="product-filter">
+            <button class="filter-btn active" data-filter="all">Todos los Productos</button>
+            <button class="filter-btn" data-filter="cereales">Cereales</button>
+            <button class="filter-btn" data-filter="tuberculos">Tubérculos</button>
+            <button class="filter-btn" data-filter="frutales">Frutales</button>
+            <button class="filter-btn" data-filter="fibras">Fibras</button>
+        </div>
+
+        <h2 class="section-title">Precios Actuales del Mercado</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Unidad</th>
+                            <th>Precio Actual</th>
+                            <th>Cambio Semanal</th>
+                            <th>Tendencia</th>
+                            <th>Mejor Mercado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-category="cereales">
+                            <td>
+                                <i class="fas fa-seedling" style="color: var(--primary); margin-right: 8px;"></i>
+                                Maíz
+                            </td>
+                            <td>kg</td>
+                            <td><strong>$850</strong></td>
+                            <td class="price-change price-up">+3.5%</td>
+                            <td><i class="fas fa-arrow-up" style="color: var(--warning);"></i> Subiendo</td>
+                            <td>Sincelejo ($870)</td>
+                        </tr>
+                        <tr data-category="cereales">
+                            <td>
+                                <i class="fas fa-seedling" style="color: var(--primary); margin-right: 8px;"></i>
+                                Arroz
+                            </td>
+                            <td>kg</td>
+                            <td><strong>$1,200</strong></td>
+                            <td class="price-change price-down">-1.2%</td>
+                            <td><i class="fas fa-arrow-down" style="color: var(--success);"></i> Bajando</td>
+                            <td>Montería ($1,180)</td>
+                        </tr>
+                        <tr data-category="tuberculos">
+                            <td>
+                                <i class="fas fa-carrot" style="color: var(--primary); margin-right: 8px;"></i>
+                                Yuca
+                            </td>
+                            <td>kg</td>
+                            <td><strong>$650</strong></td>
+                            <td class="price-change price-down">-2.1%</td>
+                            <td><i class="fas fa-arrow-down" style="color: var(--success);"></i> Bajando</td>
+                            <td>Cartagena ($700)</td>
+                        </tr>
+                        <tr data-category="tuberculos">
+                            <td>
+                                <i class="fas fa-carrot" style="color: var(--primary); margin-right: 8px;"></i>
+                                Ñame
+                            </td>
+                            <td>kg</td>
+                            <td><strong>$1,200</strong></td>
+                            <td class="price-change">0%</td>
+                            <td><i class="fas fa-minus" style="color: var(--gray);"></i> Estable</td>
+                            <td>Sincelejo ($1,250)</td>
+                        </tr>
+                        <tr data-category="frutales">
+                            <td>
+                                <i class="fas fa-apple-alt" style="color: var(--primary); margin-right: 8px;"></i>
+                                Plátano
+                            </td>
+                            <td>Racimo</td>
+                            <td><strong>$4,200</strong></td>
+                            <td class="price-change price-up">+5.2%</td>
+                            <td><i class="fas fa-arrow-up" style="color: var(--warning);"></i> Subiendo</td>
+                            <td>Cartagena ($4,500)</td>
+                        </tr>
+                        <tr data-category="frutales">
+                            <td>
+                                <i class="fas fa-apple-alt" style="color: var(--primary); margin-right: 8px;"></i>
+                                Mango
+                            </td>
+                            <td>kg</td>
+                            <td><strong>$1,800</strong></td>
+                            <td class="price-change price-up">+8.7%</td>
+                            <td><i class="fas fa-arrow-up" style="color: var(--warning);"></i> Subiendo</td>
+                            <td>Barranquilla ($1,950)</td>
+                        </tr>
+                        <tr data-category="fibras">
+                            <td>
+                                <i class="fas fa-leaf" style="color: var(--primary); margin-right: 8px;"></i>
+                                Algodón
+                            </td>
+                            <td>kg</td>
+                            <td><strong>$3,500</strong></td>
+                            <td class="price-change price-up">+7.8%</td>
+                            <td><i class="fas fa-arrow-up" style="color: var(--warning);"></i> Subiendo</td>
+                            <td>Montería ($3,450)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2 class="section-title">Comparación por Mercados</h2>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-store"></i>
+                    Mercado de Sincelejo
+                </div>
+                <div class="card-body">
+                    <div class="price-card">
+                        <div class="product-icon">🌽</div>
+                        <div class="price-value">$870/kg</div>
+                        <div>Maíz</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="product-icon">🥔</div>
+                        <div class="price-value">$630/kg</div>
+                        <div>Yuca</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="product-icon">🍌</div>
+                        <div class="price-value">$4,300</div>
+                        <div>Plátano (racimo)</div>
+                    </div>
+                    <div class="market-highlight">
+                        <strong>Destacado:</strong> Mejores precios para ñame y yuca en la región
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-store"></i>
+                    Mercado de Montería
+                </div>
+                <div class="card-body">
+                    <div class="price-card">
+                        <div class="product-icon">🌽</div>
+                        <div class="price-value">$840/kg</div>
+                        <div>Maíz</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="product-icon">🥔</div>
+                        <div class="price-value">$670/kg</div>
+                        <div>Yuca</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="product-icon">🍌</div>
+                        <div class="price-value">$4,100</div>
+                        <div>Plátano (racimo)</div>
+                    </div>
+                    <div class="market-highlight">
+                        <strong>Destacado:</strong> Precios competitivos en cereales y fibras
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-store"></i>
+                    Mercado de Cartagena
+                </div>
+                <div class="card-body">
+                    <div class="price-card">
+                        <div class="product-icon">🌽</div>
+                        <div class="price-value">$890/kg</div>
+                        <div>Maíz</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="product-icon">🥔</div>
+                        <div class="price-value">$700/kg</div>
+                        <div>Yuca</div>
+                    </div>
+                    <div class="price-card">
+                        <div class="product-icon">🍌</div>
+                        <div class="price-value">$4,500</div>
+                        <div>Plátano (racimo)</div>
+                    </div>
+                    <div class="market-highlight">
+                        <strong>Destacado:</strong> Mejores precios para productos de exportación
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Tendencias de Precios</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: var(--warning);">📈</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--warning);">+4.2%</div>
+                        <div>Promedio mensual</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: var(--success);">🌽</div>
+                        <div style="font-size: 1.5rem; font-weight: bold;">$850</div>
+                        <div>Precio maíz</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: var(--primary);">📊</div>
+                        <div style="font-size: 1.5rem; font-weight: bold;">15</div>
+                        <div>Productos monitoreados</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: var(--secondary);">🕒</div>
+                        <div style="font-size: 1.5rem; font-weight: bold;">Actualizado</div>
+                        <div>Hoy 8:00 AM</div>
+                    </div>
+                </div>
+                
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 15px;">Análisis del Mercado</h3>
+                    <p>Los precios del maíz y plátano muestran tendencia alcista debido a la alta demanda de exportación. Se recomienda a los productores aprovechar estos precios favorables para la comercialización.</p>
+                    <p style="margin-top: 10px;">Los tubérculos mantienen estabilidad en precios, con ligera baja en yuca por aumento en la oferta local.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <span class="contact-icon">📞</span>
+                        <p>Línea de atención: 01-8000-AGRO (2476)</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">🚨</span>
+                        <p>Emergencias climáticas: 123</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">📧</span>
+                        <p>Email: info@agrocosta.gov.co</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="index.html">Inicio</a>
+                    <a href="clima.html">Clima</a>
+                    <a href="precios.html">Precios</a>
+                    <a href="asistencia.html">Asistencia</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <a href="">Descargas</a>
+                    <a href="#">Videotutoriales</a>
+                    <a href="#">Preguntas Frecuentes</a>
+                    <a href="#">Mapa del Sitio</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>AgroCosta - Gobernación del Departamento del Caribe</p>
+                <p>© 2023 Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Filter products
+                const filter = this.getAttribute('data-filter');
+                const rows = document.querySelectorAll('.price-table tbody tr');
+                
+                rows.forEach(row => {
+                    if (filter === 'all') {
+                        row.style.display = '';
+                    } else {
+                        if (row.getAttribute('data-category') === filter) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Simulate loading price data
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de precios cargada - Datos actualizados');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asociaciones - AgroCosta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #FF9800;
+            --accent: #8BC34A;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --gray: #757575;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Associations Specific Styles */
+        .association-card {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .association-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .association-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .association-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .association-meta {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Provider Categories */
+        .provider-categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 12px 24px;
+            background-color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Map Section */
+        .map-container {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .map-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .benefit-card {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bdbdbd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .association-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .association-logo {
+                margin: 0 auto;
+            }
+
+            .association-meta {
+                justify-content: center;
+            }
+
+            .provider-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .category-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <span class="logo-icon">🌱</span>
+                    <h1>AgroCosta</h1>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="clima.html">Clima</a></li>
+                        <li><a href="precios.html">Precios</a></li>
+                        <li><a href="asistencia.html">Asistencia</a></li>
+                        <li><a href="#" class="active">Asociaciones</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Asociaciones Agrícolas</h2>
+            <p>Conecta con asociaciones y proveedores locales confiables para fortalecer tu actividad agrícola</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">48</div>
+                <div class="stat-label">Asociaciones Registradas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1,250</div>
+                <div class="stat-label">Agricultores Asociados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Municipios Cubiertos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Años de Experiencia</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Asociaciones Agrícolas Registradas</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <div class="association-card">
+                    <div class="association-logo">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <div class="association-info">
+                        <h3>Asociación de Agricultores del Caribe (ASOAGROCAR)</h3>
+                        <p>Agrupación de pequeños y medianos productores dedicados al cultivo de cereales, tubérculos y frutales con enfoque en agricultura sostenible.</p>
+                        <div class="association-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Sincelejo, Sucre</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>125 miembros</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-seedling"></i>
+                                <span>Maíz, Yuca, Plátano</span>
+                            </div>
+                        </div>
+                        <div class="association-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-phone"></i>
+                                <span>300 123 4567</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>asoagrocar@email.com</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn">Contactar</button>
+                            <button class="btn btn-outline">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="association-card">
+                    <div class="association-logo">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="association-info">
+                        <h3>Cooperativa de Fruticultores del Norte (COFRUNORTE)</h3>
+                        <p>Especializados en producción y comercialización de frutas tropicales con certificación de buenas prácticas agrícolas.</p>
+                        <div class="association-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Montería, Córdoba</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>89 miembros</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-seedling"></i>
+                                <span>Mango, Plátano, Cítricos</span>
+                            </div>
+                        </div>
+                        <div class="association-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-phone"></i>
+                                <span>301 234 5678</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>cofrunorte@email.com</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn">Contactar</button>
+                            <button class="btn btn-outline">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="association-card">
+                    <div class="association-logo">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="association-info">
+                        <h3>Asociación de Productores de Algodón (APROALGODÓN)</h3>
+                        <p>Productores especializados en cultivo de algodón con procesos de transformación y comercialización directa.</p>
+                        <div class="association-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>El Carmen de Bolívar, Bolívar</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-users"></i>
+                                <span>67 miembros</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-seedling"></i>
+                                <span>Algodón, Ajonjolí</span>
+                            </div>
+                        </div>
+                        <div class="association-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-phone"></i>
+                                <span>302 345 6789</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>aproalgodon@email.com</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn">Contactar</button>
+                            <button class="btn btn-outline">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Proveedores Certificados</h2>
+        
+        <div class="provider-categories">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-boxes"></i>
+                Todos los Proveedores
+            </button>
+            <button class="category-btn" data-category="insumos">
+                <i class="fas fa-tools"></i>
+                Insumos Agrícolas
+            </button>
+            <button class="category-btn" data-category="maquinaria">
+                <i class="fas fa-tractor"></i>
+                Maquinaria
+            </button>
+            <button class="category-btn" data-category="transporte">
+                <i class="fas fa-truck"></i>
+                Transporte
+            </button>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card" data-category="insumos">
+                <div class="card-header">
+                    <i class="fas fa-tools"></i>
+                    Agroinsumos Caribe S.A.S.
+                </div>
+                <div class="card-body">
+                    <p><strong>Especialidad:</strong> Fertilizantes, semillas y pesticidas</p>
+                    <p><strong>Ubicación:</strong> Sincelejo, Sucre</p>
+                    <p><strong>Contacto:</strong> 304 567 8901</p>
+                    <p><strong>Certificaciones:</strong> ICA, Buenas Prácticas</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn">Solicitar Cotización</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" data-category="maquinaria">
+                <div class="card-header">
+                    <i class="fas fa-tractor"></i>
+                    AgroMecánica del Caribe
+                </div>
+                <div class="card-body">
+                    <p><strong>Especialidad:</strong> Maquinaria agrícola y repuestos</p>
+                    <p><strong>Ubicación:</strong> Montería, Córdoba</p>
+                    <p><strong>Contacto:</strong> 305 678 9012</p>
+                    <p><strong>Servicios:</strong> Venta, alquiler y mantenimiento</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn">Solicitar Cotización</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" data-category="transporte">
+                <div class="card-header">
+                    <i class="fas fa-truck"></i>
+                    Transporte Agrícola Rápido
+                </div>
+                <div class="card-body">
+                    <p><strong>Especialidad:</strong> Logística y transporte de productos</p>
+                    <p><strong>Ubicación:</strong> Cartagena, Bolívar</p>
+                    <p><strong>Contacto:</strong> 306 789 0123</p>
+                    <p><strong>Cobertura:</strong> Toda la región Caribe</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn">Solicitar Cotización</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Beneficios de Asociarse</h2>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Negociación Colectiva</h3>
+                <p>Mejores precios en compra de insumos y venta de productos</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Capacitación</h3>
+                <p>Acceso a programas de formación y transferencia de tecnología</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Asesoría Legal</h3>
+                <p>Apoyo en trámites y asesoría jurídica especializada</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Acceso a Mercados</h3>
+                <p>Oportunidades de comercialización en nuevos mercados</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Ubicación de Asociaciones</h2>
+        
+        <div class="map-container">
+            <div class="map-placeholder">
+                <div style="text-align: center;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                    <p>Mapa interactivo de asociaciones agrícolas en la región Caribe</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">En una implementación real, aquí se mostraría un mapa con las ubicaciones</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-question-circle"></i>
+                ¿Cómo Registrar mi Asociación?
+            </div>
+            <div class="card-body">
+                <p>Si deseas registrar tu asociación agrícola en nuestra plataforma, sigue estos pasos:</p>
+                <ol style="margin: 15px 0; padding-left: 20px;">
+                    <li>Completa el formulario de registro en línea</li>
+                    <li>Envía documentación legal de la asociación</li>
+                    <li>Proporciona información de los miembros</li>
+                    <li>Espera la validación por parte de nuestro equipo</li>
+                </ol>
+                <button class="btn">Iniciar Registro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <span class="contact-icon">📞</span>
+                        <p>Línea de atención: 01-8000-AGRO (2476)</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">🚨</span>
+                        <p>Emergencias climáticas: 123</p>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">📧</span>
+                        <p>Email: info@agrocosta.gov.co</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="index.html">Inicio</a>
+                    <a href="clima.html">Clima</a>
+                    <a href="precios.html">Precios</a>
+                    <a href="asistencia.html">Asistencia</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <a href="#">Descargas</a>
+                    <a href="#">Videotutoriales</a>
+                    <a href="#">Preguntas Frecuentes</a>
+                    <a href="#">Mapa del Sitio</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>AgroCosta - Gobernación del Departamento del Caribe</p>
+                <p>© 2023 Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Provider category filter functionality
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Filter providers
+                const category = this.getAttribute('data-category');
+                const providerCards = document.querySelectorAll('.cards-grid .card');
+                
+                providerCards.forEach(card => {
+                    if (category === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        if (card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Contact button functionality
+        document.querySelectorAll('.btn').forEach(button => {
+            if (button.textContent === 'Contactar') {
+                button.addEventListener('click', function() {
+                    const associationName = this.closest('.association-info').querySelector('h3').textContent;
+                    alert(`Próximamente podrás contactar a: ${associationName}`);
+                });
+            }
+        });
+
+        // Simulate loading associations data
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de asociaciones cargada - Mostrando 3 asociaciones registradas');
+        });
+    </script>
+</body>
+</html>
